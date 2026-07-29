@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Subscription Cost Optimizer"
+version = "1.0.0"
+id = "artifacts/subscription-optimizer"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18982
+
+[services.development]
+run = "pnpm --filter @workspace/subscription-optimizer run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/subscription-optimizer", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/subscription-optimizer/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18982"
+BASE_PATH = "/"
