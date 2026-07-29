@@ -118,7 +118,7 @@ export function GuidesHub({ acceptedItems }: GuidesHubProps) {
   if (uniqueServiceNames.length === 0) return null;
 
   return (
-    <section className="max-w-4xl mx-auto px-6 py-24">
+    <section id="guides" className="max-w-4xl mx-auto px-6 py-24">
       <div className="mb-12 text-center md:text-left">
         <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground tracking-tight">Ready to make the switch?</h2>
         <p className="text-lg text-muted-foreground">Step-by-step guides for the services you're changing.</p>

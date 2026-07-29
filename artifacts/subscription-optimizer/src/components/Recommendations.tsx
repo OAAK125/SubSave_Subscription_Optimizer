@@ -1,7 +1,11 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { CATALOG, BUNDLE_RULES, ALTERNATIVE_RULES, BundleRule, AlternativeRule } from '../lib/data';
+
+function scrollToGuides() {
+  document.getElementById('guides')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
 interface RecommendationsProps {
   selectedIds: Set<string>;
@@ -116,16 +120,28 @@ export function Recommendations({
                         </div>
                       </div>
 
-                      <button 
-                        onClick={() => toggleRecommendation(bundle.id)}
-                        className={`w-full py-3.5 rounded-full font-bold transition-colors flex justify-center items-center gap-2 ${
-                          isAccepted 
-                            ? 'bg-white text-primary border-2 border-primary/20' 
-                            : 'bg-primary text-white hover:bg-primary/90'
-                        }`}
-                      >
-                        {isAccepted ? <><Check className="w-5 h-5"/> Accepted</> : 'Accept Bundle'}
-                      </button>
+                      {isAccepted ? (
+                        <div className="flex flex-col gap-2">
+                          <div className="w-full py-3 rounded-full bg-secondary/30 border border-secondary text-primary font-bold text-center text-sm">
+                            Accepted
+                          </div>
+                          <button
+                            onClick={scrollToGuides}
+                            data-testid={`button-guide-${bundle.id}`}
+                            className="w-full py-3 rounded-full bg-primary text-white font-bold flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors"
+                          >
+                            See how to switch <ArrowRight className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          onClick={() => toggleRecommendation(bundle.id)}
+                          data-testid={`button-accept-${bundle.id}`}
+                          className="w-full py-3.5 rounded-full font-bold bg-primary text-white hover:bg-primary/90 transition-colors"
+                        >
+                          Accept Bundle
+                        </button>
+                      )}
                     </motion.div>
                   );
                 })}
@@ -179,21 +195,33 @@ export function Recommendations({
                         {alt.tradeoffNote}
                       </p>
 
-                      <div className="flex items-center gap-4">
-                        <div className="flex-1 text-sm font-bold text-primary">
-                          Save ${savings.toFixed(2)}/mo
+                      {isAccepted ? (
+                        <div className="flex flex-col gap-2 mt-auto">
+                          <div className="w-full py-2.5 rounded-full bg-secondary/30 border border-secondary text-primary font-bold text-center text-sm">
+                            Accepted
+                          </div>
+                          <button
+                            onClick={scrollToGuides}
+                            data-testid={`button-guide-${alt.id}`}
+                            className="w-full py-2.5 rounded-full bg-primary text-white font-bold flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors text-sm"
+                          >
+                            See how to switch <ArrowRight className="w-4 h-4" />
+                          </button>
                         </div>
-                        <button 
-                          onClick={() => toggleRecommendation(alt.id)}
-                          className={`px-6 py-2.5 rounded-full font-bold transition-colors flex items-center justify-center shrink-0 ${
-                            isAccepted 
-                              ? 'bg-white text-primary border border-primary/20 shadow-sm' 
-                              : 'bg-primary text-white hover:bg-primary/90'
-                          }`}
-                        >
-                          {isAccepted ? <Check className="w-5 h-5"/> : 'Accept'}
-                        </button>
-                      </div>
+                      ) : (
+                        <div className="flex items-center gap-4 mt-auto">
+                          <div className="flex-1 text-sm font-bold text-primary">
+                            Save ${savings.toFixed(2)}/mo
+                          </div>
+                          <button
+                            onClick={() => toggleRecommendation(alt.id)}
+                            data-testid={`button-accept-${alt.id}`}
+                            className="px-6 py-2.5 rounded-full font-bold bg-primary text-white hover:bg-primary/90 transition-colors shrink-0"
+                          >
+                            Accept
+                          </button>
+                        </div>
+                      )}
                     </motion.div>
                   );
                 })}
