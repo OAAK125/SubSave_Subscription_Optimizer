@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Check } from 'lucide-react';
+import { Search, Check, X } from 'lucide-react';
 import { CATALOG } from '../lib/data';
 import { ServiceIcon } from './ServiceIcon';
 
@@ -15,6 +15,9 @@ export function Selector({ selectedIds, toggleSelection }: SelectorProps) {
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState('All');
 
+  // When there's a search query, treat as "All" so results aren't hidden by the active tab
+  const effectiveTab = search.trim() ? 'All' : activeTab;
+
   const filteredCatalog = useMemo(() => {
     return CATALOG.filter(item => {
       const matchesSearch = item.name.toLowerCase().includes(search.toLowerCase()) || 
@@ -22,10 +25,10 @@ export function Selector({ selectedIds, toggleSelection }: SelectorProps) {
       
       if (!matchesSearch) return false;
       
-      if (activeTab === 'All') return true;
-      return item.category.replace('_', ' ').toLowerCase() === activeTab.toLowerCase();
+      if (effectiveTab === 'All') return true;
+      return item.category.replace('_', ' ').toLowerCase() === effectiveTab.toLowerCase();
     });
-  }, [search, activeTab]);
+  }, [search, effectiveTab]);
 
   return (
     <section id="selector" className="max-w-6xl mx-auto px-6 py-24">
@@ -36,12 +39,29 @@ export function Selector({ selectedIds, toggleSelection }: SelectorProps) {
           <div className="relative flex-1">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
             <input 
-              type="search" 
+              type="text"
               placeholder="Search subscriptions..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full h-14 pl-12 pr-6 rounded-full bg-white border border-border focus:outline-none focus:ring-2 focus:ring-primary shadow-sm text-lg transition-all"
+              data-testid="input-search"
+              className="w-full h-14 pl-12 pr-12 rounded-full bg-white border border-border focus:outline-none focus:ring-2 focus:ring-primary shadow-sm text-lg transition-all"
             />
+            <AnimatePresence>
+              {search && (
+                <motion.button
+                  initial={{ opacity: 0, scale: 0.7 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.7 }}
+                  transition={{ duration: 0.15 }}
+                  onClick={() => setSearch('')}
+                  data-testid="button-clear-search"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:bg-border transition-colors"
+                  aria-label="Clear search"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </motion.button>
+              )}
+            </AnimatePresence>
           </div>
         </div>
 
