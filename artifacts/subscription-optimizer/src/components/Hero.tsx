@@ -4,10 +4,10 @@ import { ArrowRight } from 'lucide-react';
 import { SiNetflix, SiSpotify, SiApple, SiNotion, SiYoutube, SiDropbox, SiTidal, SiDoordash } from 'react-icons/si';
 
 const floatingCards = [
-  { label: 'Netflix Switch', saving: '-$15.99/mo', color: 'bg-red-50 border-red-100', pos: 'top-8 left-0 md:-left-4', rotate: '-rotate-6' },
-  { label: 'Disney Bundle', saving: '-$5.99/mo',  color: 'bg-blue-50 border-blue-100', pos: 'top-4 right-0 md:-right-4',  rotate: 'rotate-6'  },
-  { label: 'Spotify Student', saving: '-$6.00/mo', color: 'bg-green-50 border-green-100', pos: 'bottom-12 left-4 md:-left-8', rotate: '-rotate-3' },
-  { label: 'Apple One',      saving: '-$6.04/mo',  color: 'bg-purple-50 border-purple-100', pos: 'bottom-8 right-4 md:-right-8', rotate: 'rotate-3'  },
+  { label: 'Netflix Switch', saving: '-$15.99/mo', color: 'bg-red-50 border-red-100', pos: 'top-8 left-0 md:-left-56', rotate: '-rotate-6' },
+  { label: 'Disney Bundle', saving: '-$5.99/mo',  color: 'bg-blue-50 border-blue-100', pos: 'top-4 right-0 md:-right-56',  rotate: 'rotate-6'  },
+  { label: 'Spotify Student', saving: '-$6.00/mo', color: 'bg-green-50 border-green-100', pos: 'bottom-12 left-4 md:-left-64', rotate: '-rotate-3' },
+  { label: 'Apple One',      saving: '-$6.04/mo',  color: 'bg-purple-50 border-purple-100', pos: 'bottom-8 right-4 md:-right-64', rotate: 'rotate-3'  },
 ];
 
 const brands = [
