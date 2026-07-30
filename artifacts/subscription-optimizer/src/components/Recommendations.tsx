@@ -174,12 +174,12 @@ export function Recommendations({
                              data-testid={`button-accepted-${bundle.id}`}
                              className="self-center px-4 py-2 rounded-full text-sm font-medium text-muted-foreground hover:bg-white/60 hover:text-foreground cursor-pointer transition-colors"
                            >
-                            Accepted
+                             Undo
                            </button>
                           <button
                             onClick={scrollToGuides}
                             data-testid={`button-guide-${bundle.id}`}
-                            className="w-full py-3 rounded-full bg-primary text-white font-bold flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors"
+                             className="w-full py-3 rounded-full bg-primary text-white font-bold flex items-center justify-center gap-2 hover:bg-primary/90 cursor-pointer transition-colors"
                           >
                             See how to switch <ArrowRight className="w-4 h-4" />
                           </button>
@@ -188,7 +188,7 @@ export function Recommendations({
                         <button
                           onClick={() => toggleRecommendation(bundle.id)}
                           data-testid={`button-accept-${bundle.id}`}
-                          className="w-full py-3.5 rounded-full font-bold bg-primary text-white hover:bg-primary/90 transition-colors"
+                           className="w-full py-3.5 rounded-full font-bold bg-primary text-white hover:bg-primary/90 cursor-pointer transition-colors"
                         >
                           Accept Bundle
                         </button>
@@ -268,12 +268,12 @@ export function Recommendations({
                              data-testid={`button-accepted-${alt.id}`}
                              className="self-center px-4 py-2 rounded-full text-sm font-medium text-muted-foreground hover:bg-white/60 hover:text-foreground cursor-pointer transition-colors"
                            >
-                            Accepted
+                             Undo
                            </button>
                           <button
                             onClick={scrollToGuides}
                             data-testid={`button-guide-${alt.id}`}
-                            className="w-full py-2.5 rounded-full bg-primary text-white font-bold flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors text-sm"
+                             className="w-full py-2.5 rounded-full bg-primary text-white font-bold flex items-center justify-center gap-2 hover:bg-primary/90 cursor-pointer transition-colors text-sm"
                           >
                             See how to switch <ArrowRight className="w-4 h-4" />
                           </button>
@@ -288,7 +288,7 @@ export function Recommendations({
                           <button
                             onClick={() => toggleRecommendation(alt.id)}
                             data-testid={`button-accept-${alt.id}`}
-                            className="px-6 py-2.5 rounded-full font-bold bg-primary text-white hover:bg-primary/90 transition-colors shrink-0"
+                             className="px-6 py-2.5 rounded-full font-bold bg-primary text-white hover:bg-primary/90 cursor-pointer transition-colors shrink-0"
                           >
                             Accept
                           </button>
