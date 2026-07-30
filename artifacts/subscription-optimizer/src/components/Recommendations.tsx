@@ -134,19 +134,22 @@ export function Recommendations({
                           <h4 className="font-bold text-lg mb-1">
                             {bundle.bundleName}
                           </h4>
-                          <p className="text-sm text-muted-foreground">
-                            Combines:{" "}
-                            {bundle.requiredServiceIds
-                              .map(
-                                (id) => CATALOG.find((s) => s.id === id)?.name,
-                              )
-                              .join(", ")}
-                          </p>
                         </div>
                         <div className="bg-primary/10 text-primary font-bold px-3 py-1.5 rounded-full text-sm whitespace-nowrap">
-                          Save ${savings.toFixed(2)}/mo
+                           Save ${savings.toFixed(2)}/month
                         </div>
                       </div>
+
+                       <p className="text-sm text-muted-foreground mb-6 bg-gray-50 p-3 rounded-2xl flex-1 border">
+                         <span className="font-semibold block mb-1">
+                           Combines:
+                         </span>
+                         {bundle.requiredServiceIds
+                           .map(
+                             (id) => CATALOG.find((s) => s.id === id)?.name,
+                           )
+                           .join(", ")}
+                       </p>
 
                       <div className="flex items-center justify-between mb-6 text-sm">
                         <div className="text-muted-foreground">
@@ -267,8 +270,10 @@ export function Recommendations({
                         </div>
                       ) : (
                         <div className="flex items-center gap-4 mt-auto">
-                          <div className="flex-1 text-sm font-bold text-primary">
-                            Save ${savings.toFixed(2)}/mo
+                           <div className="flex-1">
+                             <span className="inline-flex bg-primary/10 text-primary font-bold px-3 py-1.5 rounded-full text-sm whitespace-nowrap">
+                               Save ${savings.toFixed(2)}/month
+                             </span>
                           </div>
                           <button
                             onClick={() => toggleRecommendation(alt.id)}

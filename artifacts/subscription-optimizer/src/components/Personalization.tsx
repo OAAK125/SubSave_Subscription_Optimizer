@@ -56,7 +56,8 @@ export function Personalization({ isStudent, setIsStudent }: PersonalizationProp
             
             <button 
               onClick={() => setIsStudent(null)}
-              className="ml-4 text-xs bg-white/50 hover:bg-white px-3 py-1.5 rounded-full transition-colors text-foreground"
+              data-testid="button-student-change"
+              className="ml-4 px-3 py-1.5 rounded-full border border-primary/25 bg-transparent text-xs font-semibold text-primary hover:bg-white/60 transition-colors"
             >
               Change
             </button>
