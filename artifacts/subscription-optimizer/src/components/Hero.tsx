@@ -60,8 +60,8 @@ export function Hero() {
           transition={{ duration: 0.6 }}
           className="text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6"
         >
-          <span className="text-foreground">Stop overpaying for </span>
-          <span className="text-primary">subscriptions you know about.</span>
+          <span className="text-foreground">Find cheaper subscriptions. </span>
+          <span className="text-primary">No bank login required.</span>
         </motion.h1>
 
         {/* Subheadline */}
@@ -71,7 +71,7 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto leading-relaxed"
         >
-          Select what you pay for. We'll show you exactly where you're leaving money on the table through bundles and cheaper alternatives.
+          Pick what you already pay for and compare them against cheaper plans, bundles, and alternatives. See what you could be saving.
         </motion.p>
 
         {/* CTA */}
