@@ -40,7 +40,7 @@ export function SelectedPanel({ selectedIds, customPrices, toggleSelection, upda
 
   return (
     <div className="bg-white border-y md:border md:rounded-[40px] md:shadow-lg md:m-6 sticky top-20 z-40 p-6 md:p-8 flex flex-col max-h-[80vh]">
-      <h3 className="font-bold text-xl mb-6">Your Stack</h3>
+      <h3 className="font-bold text-xl mb-6">Your Subscriptions</h3>
       
       <div className="flex-1 overflow-y-auto pr-2 min-h-[150px]">
         {selectedItems.length === 0 ? (
@@ -89,8 +89,9 @@ export function SelectedPanel({ selectedIds, customPrices, toggleSelection, upda
                           <span className="font-bold text-sm">${price.toFixed(2)}</span>
                           <button 
                             onClick={() => handleEditStart(item.id, price)} 
-                            className="p-1.5 text-muted-foreground hover:text-foreground opacity-0 group-hover:opacity-100 transition-opacity"
+                            className="p-1.5 text-muted-foreground hover:bg-primary/10 hover:text-primary rounded-full cursor-pointer opacity-0 group-hover:opacity-100 transition-colors"
                             aria-label="Edit price"
+                            data-testid={`button-edit-price-${item.id}`}
                           >
                             <Edit2 className="w-3 h-3" />
                           </button>
@@ -99,8 +100,9 @@ export function SelectedPanel({ selectedIds, customPrices, toggleSelection, upda
                       
                       <button 
                         onClick={() => toggleSelection(item.id)}
-                        className="p-1.5 text-muted-foreground hover:bg-red-50 hover:text-destructive rounded-full transition-colors"
+                        className="p-1.5 text-muted-foreground hover:bg-red-50 hover:text-destructive rounded-full cursor-pointer transition-colors"
                         aria-label="Remove"
+                        data-testid={`button-remove-subscription-${item.id}`}
                       >
                         <X className="w-4 h-4" />
                       </button>
