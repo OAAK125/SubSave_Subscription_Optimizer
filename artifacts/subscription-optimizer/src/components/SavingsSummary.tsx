@@ -93,7 +93,8 @@ export function SavingsSummary({ acceptedItems, toggleRecommendation }: SavingsS
                       <span className="text-secondary font-bold text-sm">${item.savings.toFixed(2)}</span>
                       <button 
                         onClick={() => toggleRecommendation(item.id)}
-                        className="text-gray-400 hover:text-white text-xs underline ml-1"
+                         className="px-3 py-1.5 rounded-full text-xs font-medium text-muted-foreground hover:bg-white/60 hover:text-foreground cursor-pointer transition-colors ml-1"
+                         data-testid={`button-undo-savings-${item.id}`}
                       >
                         Undo
                       </button>

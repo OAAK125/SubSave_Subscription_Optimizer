@@ -80,7 +80,12 @@ export function SelectedPanel({ selectedIds, customPrices, toggleSelection, upda
                             autoFocus
                             className="w-14 outline-none text-sm font-medium bg-transparent"
                           />
-                          <button onClick={() => handleEditSave(item.id)} className="p-1 hover:bg-gray-100 rounded-full text-primary">
+                          <button
+                            onClick={() => handleEditSave(item.id)}
+                            className="p-1.5 rounded-full text-muted-foreground hover:bg-white/60 hover:text-foreground cursor-pointer transition-colors"
+                            aria-label="Save price"
+                            data-testid={`button-save-price-${item.id}`}
+                          >
                             <Check className="w-3.5 h-3.5" />
                           </button>
                         </div>

@@ -58,7 +58,7 @@ function AccordionItem({ title, steps, isOpen, onClick }: { title: string, steps
     <div className="border border-border rounded-3xl overflow-hidden bg-white mb-3 shadow-sm">
       <button 
         onClick={onClick}
-        className="w-full px-6 py-4 flex justify-between items-center font-bold text-left hover:bg-gray-50 transition-colors"
+        className="w-full px-6 py-4 flex justify-between items-center font-bold text-left hover:bg-gray-50 cursor-pointer transition-colors"
       >
         {title}
         <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform ${isOpen ? 'rotate-180' : ''}`} />
