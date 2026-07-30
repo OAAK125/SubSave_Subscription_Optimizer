@@ -70,11 +70,12 @@ export function Selector({ selectedIds, toggleSelection }: SelectorProps) {
             <button
               key={cat}
               onClick={() => setActiveTab(cat)}
+              data-testid={`button-category-${cat.toLowerCase().replace(/\s+/g, '-')}`}
               className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
                 activeTab === cat 
                 ? 'bg-primary text-primary-foreground shadow-md' 
                 : 'bg-white text-muted-foreground hover:bg-gray-50 border border-border'
-              }`}
+              } cursor-pointer`}
             >
               {cat}
             </button>

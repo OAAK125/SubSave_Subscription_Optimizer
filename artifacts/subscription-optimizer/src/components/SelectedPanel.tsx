@@ -132,7 +132,8 @@ export function SelectedPanel({ selectedIds, customPrices, toggleSelection, upda
         <button 
           disabled={selectedItems.length === 0}
           onClick={handleScrollToPersonalization}
-          className="w-full bg-foreground text-white py-4 rounded-full font-bold text-lg hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          data-testid="button-continue"
+          className="w-full bg-primary text-primary-foreground py-4 rounded-full font-bold text-lg hover:bg-primary/80 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Continue &rarr;
         </button>
