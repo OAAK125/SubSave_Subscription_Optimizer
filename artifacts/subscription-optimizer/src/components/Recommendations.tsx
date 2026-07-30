@@ -168,9 +168,14 @@ export function Recommendations({
 
                       {isAccepted ? (
                         <div className="flex flex-col gap-2">
-                          <p className="text-center text-sm font-semibold text-primary/70">
+                           <button
+                             type="button"
+                             onClick={() => toggleRecommendation(bundle.id)}
+                             data-testid={`button-accepted-${bundle.id}`}
+                             className="self-center px-4 py-2 rounded-full text-sm font-medium text-muted-foreground hover:bg-white/60 hover:text-foreground cursor-pointer transition-colors"
+                           >
                             Accepted
-                          </p>
+                           </button>
                           <button
                             onClick={scrollToGuides}
                             data-testid={`button-guide-${bundle.id}`}
@@ -257,9 +262,14 @@ export function Recommendations({
 
                       {isAccepted ? (
                         <div className="flex flex-col gap-2 mt-auto">
-                          <div className="w-full py-2.5 rounded-full bg-secondary/30 border border-secondary text-primary font-bold text-center text-sm">
+                           <button
+                             type="button"
+                             onClick={() => toggleRecommendation(alt.id)}
+                             data-testid={`button-accepted-${alt.id}`}
+                             className="self-center px-4 py-2 rounded-full text-sm font-medium text-muted-foreground hover:bg-white/60 hover:text-foreground cursor-pointer transition-colors"
+                           >
                             Accepted
-                          </div>
+                           </button>
                           <button
                             onClick={scrollToGuides}
                             data-testid={`button-guide-${alt.id}`}
