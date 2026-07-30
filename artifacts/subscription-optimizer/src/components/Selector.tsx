@@ -55,7 +55,7 @@ export function Selector({ selectedIds, toggleSelection }: SelectorProps) {
                   transition={{ duration: 0.15 }}
                   onClick={() => setSearch('')}
                   data-testid="button-clear-search"
-                  className="absolute right-4 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:bg-border transition-colors"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 p-1.5 text-muted-foreground hover:bg-red-50 hover:text-destructive rounded-full cursor-pointer transition-colors"
                   aria-label="Clear search"
                 >
                   <X className="w-3.5 h-3.5" />

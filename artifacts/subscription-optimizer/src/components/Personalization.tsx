@@ -23,13 +23,15 @@ export function Personalization({ isStudent, setIsStudent }: PersonalizationProp
             <div className="flex justify-center gap-4 mb-6">
               <button 
                 onClick={() => setIsStudent(true)}
-                className="bg-white text-foreground hover:bg-primary hover:text-white px-8 py-4 rounded-full font-bold text-lg transition-colors shadow-sm"
+                data-testid="button-student-yes"
+                className="bg-white text-foreground hover:bg-primary hover:text-white px-8 py-4 rounded-full font-bold text-lg cursor-pointer transition-colors shadow-sm"
               >
                 Yes, I am
               </button>
               <button 
                 onClick={() => setIsStudent(false)}
-                className="bg-white text-foreground hover:bg-gray-100 px-8 py-4 rounded-full font-bold text-lg transition-colors shadow-sm"
+                data-testid="button-student-no"
+                className="bg-white text-foreground hover:bg-gray-100 px-8 py-4 rounded-full font-bold text-lg cursor-pointer transition-colors shadow-sm"
               >
                 No, I'm not
               </button>
@@ -37,7 +39,8 @@ export function Personalization({ isStudent, setIsStudent }: PersonalizationProp
             
             <button 
               onClick={() => setIsStudent(false)}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              data-testid="button-student-skip"
+              className="px-4 py-2 rounded-full text-sm font-medium text-muted-foreground hover:bg-white/60 hover:text-foreground cursor-pointer transition-colors"
             >
               Skip
             </button>
