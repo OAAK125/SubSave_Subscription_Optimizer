@@ -1,36 +1,45 @@
-# [Project name]
+# SubSave — Subscription Cost Optimizer
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A free, no-login-required tool that lets users pick their current subscriptions and see where they could switch to cheaper alternatives, bundles, or plans. The north-star metric is **savings accepted per session**.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/subscription-optimizer run dev` — run the frontend (port $PORT, auto-assigned)
+- `pnpm --filter @workspace/api-server run dev` — run the API server (requires DATABASE_URL)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- Required env for API: `DATABASE_URL` — Postgres connection string
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React + Vite + Tailwind CSS + shadcn/ui + Framer Motion
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
+- Validation: Zod (v4), drizzle-zod
 - API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Build: esbuild
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/subscription-optimizer/` — React frontend (the main user-facing app)
+- `artifacts/api-server/` — Express API server
+- `artifacts/mockup-sandbox/` — Design canvas / component preview server
+- `lib/api-client-react/` — Generated React Query hooks for the API
+- `lib/api-spec/` — OpenAPI spec + Orval config
+- `attached_assets/subscription-optimizer-PRD_1785326875334.md` — Full product PRD
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- No bank linking by design — users manually select subscriptions; privacy-first differentiator
+- Frontend-only MVP: the subscription data and recommendations are bundled in the client; the API is scaffolded but not yet wired to the frontend
+- Framer Motion used for animated savings numbers and transition effects in the hero
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+Users arrive at the hero, click "Find my savings", select which subscriptions they pay for, and receive a list of cheaper alternatives/bundles with estimated monthly savings. No account required.
 
 ## User preferences
 
@@ -38,8 +47,10 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Always run `pnpm install` from the workspace root before starting workflows — artifact node_modules are managed by the root lockfile
+- The API server requires `DATABASE_URL`; the frontend runs standalone without it
 
 ## Pointers
 
 - See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- PRD: `attached_assets/subscription-optimizer-PRD_1785326875334.md`
