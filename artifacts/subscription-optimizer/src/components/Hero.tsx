@@ -1,6 +1,25 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { SiNetflix, SiSpotify, SiApple, SiNotion, SiYoutube, SiDropbox, SiTidal, SiDoordash } from 'react-icons/si';
+
+const floatingCards = [
+  { label: 'Netflix Switch', saving: '-$15.99/mo', color: 'bg-red-50 border-red-100', pos: 'top-8 left-0 md:-left-4', rotate: '-rotate-6' },
+  { label: 'Disney Bundle', saving: '-$5.99/mo',  color: 'bg-blue-50 border-blue-100', pos: 'top-4 right-0 md:-right-4',  rotate: 'rotate-6'  },
+  { label: 'Spotify Student', saving: '-$6.00/mo', color: 'bg-green-50 border-green-100', pos: 'bottom-12 left-4 md:-left-8', rotate: '-rotate-3' },
+  { label: 'Apple One',      saving: '-$6.04/mo',  color: 'bg-purple-50 border-purple-100', pos: 'bottom-8 right-4 md:-right-8', rotate: 'rotate-3'  },
+];
+
+const brands = [
+  { Icon: SiSpotify,  name: 'Spotify'   },
+  { Icon: SiNetflix,  name: 'Netflix'   },
+  { Icon: SiApple,    name: 'Apple TV+' },
+  { Icon: SiYoutube,  name: 'YouTube'   },
+  { Icon: SiDropbox,  name: 'Dropbox'   },
+  { Icon: SiTidal,    name: 'Tidal'     },
+  { Icon: SiDoordash, name: 'DoorDash'  },
+  { Icon: SiNotion,   name: 'Notion'    },
+];
 
 export function Hero() {
   const scrollToSelector = () => {
@@ -8,65 +27,87 @@ export function Hero() {
   };
 
   return (
-    <section className="max-w-7xl mx-auto px-6 pt-20 pb-32 md:pt-32 md:pb-40 flex flex-col md:flex-row items-center gap-16 relative">
-      <div className="flex-1 text-center md:text-left z-10">
-        <motion.h1 
+    <section className="relative overflow-hidden pt-20 pb-0">
+      {/* Soft radial glow behind content */}
+      <div className="pointer-events-none absolute inset-0 flex items-start justify-center -z-10">
+        <div className="w-[700px] h-[400px] rounded-full bg-secondary/25 blur-[120px] mt-10" />
+      </div>
+
+      {/* ── Central content ── */}
+      <div className="relative max-w-3xl mx-auto px-6 text-center z-10">
+
+        {/* Floating cards — positioned relative to this container */}
+        {floatingCards.map((card, i) => (
+          <motion.div
+            key={card.label}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 + i * 0.12 }}
+            className={`absolute ${card.pos} ${card.rotate} hidden md:block`}
+          >
+            <div className={`${card.color} border rounded-2xl px-4 py-3 shadow-md backdrop-blur-sm w-44`}>
+              <p className="text-xs text-muted-foreground font-medium mb-1">{card.label}</p>
+              <p className="text-lg font-extrabold text-foreground">{card.saving}</p>
+              <p className="text-xs text-muted-foreground mt-0.5">per month saved</p>
+            </div>
+          </motion.div>
+        ))}
+
+        {/* Headline */}
+        <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-5xl md:text-7xl font-extrabold text-foreground tracking-tight leading-[1.1] mb-6"
+          className="text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6"
         >
-          Stop overpaying for subscriptions you already know about.
+          <span className="text-foreground">Stop overpaying for </span>
+          <span className="text-primary">subscriptions you know about.</span>
         </motion.h1>
-        
-        <motion.p 
+
+        {/* Subheadline */}
+        <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto md:mx-0"
+          className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto leading-relaxed"
         >
           Select what you pay for. We'll show you exactly where you're leaving money on the table through bundles and cheaper alternatives.
         </motion.p>
-        
-        <motion.button 
+
+        {/* CTA */}
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          onClick={scrollToSelector}
-          className="bg-primary text-primary-foreground px-8 py-5 rounded-full font-bold text-lg hover:scale-105 transition-transform shadow-lg flex items-center justify-center gap-3 mx-auto md:mx-0 group"
+          className="flex items-center justify-center"
         >
-          Find my savings <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-        </motion.button>
+          <button
+            onClick={scrollToSelector}
+            data-testid="button-find-savings"
+            className="bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold text-base flex items-center gap-2 cursor-pointer transition-colors duration-200 hover:bg-primary/80"
+          >
+            Find my savings <ArrowRight className="w-4 h-4" />
+          </button>
+        </motion.div>
       </div>
 
-      <motion.div 
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.3 }}
-        className="flex-1 w-full max-w-md relative z-0"
+      {/* ── Brand logo strip ── */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.6 }}
+        className="mt-20 border-t border-border bg-white/60 backdrop-blur-sm py-6"
       >
-        <div className="absolute inset-0 bg-secondary/30 blur-3xl rounded-full transform scale-110 -z-10"></div>
-        <div className="bg-white rounded-[40px] p-8 shadow-xl border border-border/50 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/20 rounded-bl-[100px] -z-10"></div>
-          
-          <div className="flex items-center gap-3 mb-6 text-primary">
-            <Sparkles className="w-6 h-6" />
-            <h3 className="font-bold text-lg">Savings Found</h3>
-          </div>
-          
-          <div className="text-5xl font-extrabold text-primary mb-2">$47.00<span className="text-xl text-muted-foreground font-medium">/mo</span></div>
-          <div className="text-muted-foreground mb-8 font-medium">That's $564.00 a year.</div>
-          
-          <div className="space-y-3">
-            <div className="bg-gray-50 rounded-2xl p-4 flex justify-between items-center opacity-80">
-              <span className="font-medium text-sm">Apple One Bundle</span>
-              <span className="text-primary font-bold text-sm flex items-center gap-1">+ $6.00</span>
+        <p className="text-center text-xs text-muted-foreground font-semibold uppercase tracking-widest mb-5">
+          40+ services covered
+        </p>
+        <div className="flex items-center justify-center flex-wrap gap-x-10 gap-y-4 max-w-3xl mx-auto px-6">
+          {brands.map(({ Icon, name }) => (
+            <div key={name} className="flex items-center gap-2 text-muted-foreground/70 hover:text-foreground transition-colors">
+              <Icon className="w-5 h-5" />
+              <span className="text-sm font-semibold">{name}</span>
             </div>
-            <div className="bg-gray-50 rounded-2xl p-4 flex justify-between items-center opacity-80">
-              <span className="font-medium text-sm">Netflix (Ad Tier)</span>
-              <span className="text-primary font-bold text-sm flex items-center gap-1">+ $15.99</span>
-            </div>
-          </div>
+          ))}
         </div>
       </motion.div>
     </section>
