@@ -4,10 +4,10 @@ import { ArrowRight } from 'lucide-react';
 import { SiNetflix, SiSpotify, SiApple, SiNotion, SiYoutube, SiDropbox, SiTidal, SiDoordash } from 'react-icons/si';
 
 const floatingCards = [
-  { label: 'Netflix Switch', saving: '-$15.99/mo', color: 'bg-red-50 border-red-100', pos: 'top-8 left-0 md:-left-56', rotate: '-rotate-6' },
-  { label: 'Disney Bundle', saving: '-$5.99/mo',  color: 'bg-blue-50 border-blue-100', pos: 'top-4 right-0 md:-right-56',  rotate: 'rotate-6'  },
-  { label: 'Spotify Student', saving: '-$6.00/mo', color: 'bg-green-50 border-green-100', pos: 'bottom-12 left-4 md:-left-64', rotate: '-rotate-3' },
-  { label: 'Apple One',      saving: '-$6.04/mo',  color: 'bg-purple-50 border-purple-100', pos: 'bottom-8 right-4 md:-right-64', rotate: 'rotate-3'  },
+  { label: 'Netflix Switch', saving: '-$15.99/mo', color: 'bg-red-50 border-red-100', pos: 'top-0 left-0 md:-left-40 lg:-left-52', rotate: '-rotate-6' },
+  { label: 'Disney Bundle', saving: '-$5.99/mo',  color: 'bg-blue-50 border-blue-100', pos: 'top-0 right-0 md:-right-40 lg:-right-52',  rotate: 'rotate-6'  },
+  { label: 'Spotify Student', saving: '-$6.00/mo', color: 'bg-green-50 border-green-100', pos: 'bottom-0 left-4 md:-left-48 lg:-left-56', rotate: '-rotate-3' },
+  { label: 'Apple One',      saving: '-$6.04/mo',  color: 'bg-purple-50 border-purple-100', pos: 'bottom-0 right-4 md:-right-48 lg:-right-56', rotate: 'rotate-3'  },
 ];
 
 const brands = [
@@ -27,16 +27,16 @@ export function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden pt-20 pb-0">
+    <section className="relative overflow-hidden min-h-[calc(100svh-5rem)] flex flex-col justify-center">
       {/* Soft radial glow behind content */}
-      <div className="pointer-events-none absolute inset-0 flex items-start justify-center -z-10">
-        <div className="w-[700px] h-[400px] rounded-full bg-secondary/25 blur-[120px] mt-10" />
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center -z-10">
+        <div className="w-[700px] h-[400px] rounded-full bg-secondary/25 blur-[120px]" />
       </div>
 
-      {/* ── Central content ── */}
-      <div className="relative max-w-3xl mx-auto px-6 text-center z-10">
+      {/* ── Central content — compact block, vertically centered in the viewport ── */}
+      <div className="relative max-w-3xl mx-auto px-6 text-center z-10 w-full py-8">
 
-        {/* Floating cards — positioned relative to this container */}
+        {/* Floating cards — hug the headline, not the viewport corners */}
         {floatingCards.map((card, i) => (
           <motion.div
             key={card.label}
@@ -91,7 +91,7 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* ── Brand logo strip ── */}
+      {/* ── Brand logo strip — original spacing below the CTA block ── */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

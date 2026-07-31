@@ -115,21 +115,23 @@ function App() {
       <main className="flex-1">
         <Hero />
         
-        <div className="flex flex-col md:flex-row max-w-[1400px] mx-auto w-full">
-          <div className="flex-1">
-            <Selector 
-              selectedIds={selectedIds} 
-              toggleSelection={toggleSelection} 
-            />
-          </div>
-          
-          <div className="w-full md:w-[400px] lg:w-[450px] shrink-0">
-            <SelectedPanel 
-              selectedIds={selectedIds}
-              customPrices={customPrices}
-              toggleSelection={toggleSelection}
-              updateCustomPrice={updateCustomPrice}
-            />
+        <div className="max-w-[1400px] mx-auto w-full px-6 py-16 md:py-24">
+          <div className="flex flex-col lg:flex-row gap-8 lg:gap-10 items-start">
+            <div className="flex-1 min-w-0">
+              <Selector
+                selectedIds={selectedIds}
+                toggleSelection={toggleSelection}
+              />
+            </div>
+
+            <div className="w-full lg:w-[400px] xl:w-[420px] shrink-0">
+              <SelectedPanel
+                selectedIds={selectedIds}
+                customPrices={customPrices}
+                toggleSelection={toggleSelection}
+                updateCustomPrice={updateCustomPrice}
+              />
+            </div>
           </div>
         </div>
 

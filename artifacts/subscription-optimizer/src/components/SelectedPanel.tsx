@@ -39,12 +39,12 @@ export function SelectedPanel({ selectedIds, customPrices, toggleSelection, upda
   };
 
   return (
-    <div className="bg-white border-y md:border md:rounded-[40px] md:shadow-lg md:m-6 sticky top-20 z-40 p-6 md:p-8 flex flex-col max-h-[80vh]">
+    <div className="bg-white border border-border rounded-[40px] shadow-lg sticky top-24 z-40 p-6 md:p-8 flex flex-col max-h-[calc(100vh-7rem)]">
       <h3 className="font-bold text-xl mb-6">Your Subscriptions</h3>
       
       <div className="flex-1 overflow-y-auto pr-2 min-h-[150px]">
         {selectedItems.length === 0 ? (
-          <div className="h-full flex items-center justify-center text-center text-muted-foreground text-sm">
+          <div className="h-full flex items-start justify-center text-center text-muted-foreground text-sm pt-2">
             Select subscriptions above to see your total.
           </div>
         ) : (
