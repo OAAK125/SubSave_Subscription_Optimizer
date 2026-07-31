@@ -3,55 +3,24 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { ServiceIcon } from './ServiceIcon';
 import { CATALOG, BUNDLE_RULES, ALTERNATIVE_RULES } from '../lib/data';
+import { getGuideForServiceId, GuidePlatform } from '../lib/subscription-guides.data';
 
 interface GuidesHubProps {
   acceptedItems: { id: string, name: string }[];
 }
 
-const SPECIFIC_GUIDES: Record<string, { find: string[], cancel: string[] }> = {
-  'Netflix': {
-    find: [
-      "Open netflix.com and sign in.",
-      "Click your profile icon in the top right and select 'Account'.",
-      "Look under 'Plan Details' to see your current tier.",
-      "Compare it with the recommended alternative."
-    ],
-    cancel: [
-      "Go to netflix.com and sign in to your primary profile.",
-      "Click your profile icon → Account.",
-      "Scroll to 'Membership & Billing' and click the 'Cancel Membership' button.",
-      "Click 'Finish Cancellation'. You can keep watching until the end of your billing cycle."
-    ]
-  },
-  'Spotify': {
-    find: [
-      "Log into spotify.com/account.",
-      "Scroll down to 'Your plan'.",
-      "You'll see exactly which Premium tier you're on."
-    ],
-    cancel: [
-      "Go to spotify.com/account and log in.",
-      "Scroll to 'Your plan' and click 'Change Plan'.",
-      "Scroll to the very bottom to find 'Cancel Spotify'.",
-      "Click 'Cancel Premium' and confirm."
-    ]
-  }
+const PLATFORM_LABEL: Record<GuidePlatform, string> = {
+  ios: 'iOS',
+  android: 'Android',
+  web: 'Web',
+  bank_statement: 'Bank statement',
 };
 
-const GENERIC_GUIDE = {
-  find: [
-    "Open the service's website or mobile app.",
-    "Navigate to your Account, Profile, or Settings area.",
-    "Look for a section called 'Subscription', 'Billing', or 'Plan'.",
-    "Note your current tier and compare it."
-  ],
-  cancel: [
-    "Log in to your account on the service's website.",
-    "Navigate to Account Settings → Membership/Subscription.",
-    "Look for a 'Cancel' or 'Change Plan' button.",
-    "Follow the confirmation prompts. Access usually continues until the billing period ends."
-  ]
-};
+function formatGuideTitle(type: 'find' | 'cancel', platform: GuidePlatform) {
+  return type === 'find'
+    ? `How to find my plan (${PLATFORM_LABEL[platform]})`
+    : `How to cancel (${PLATFORM_LABEL[platform]})`;
+}
 
 function AccordionItem({ title, steps, isOpen, onClick }: { title: string, steps: string[], isOpen: boolean, onClick: () => void }) {
   return (
@@ -126,37 +95,56 @@ export function GuidesHub({ acceptedItems }: GuidesHubProps) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {uniqueServiceNames.map((serviceName, i) => {
-          const guide = SPECIFIC_GUIDES[serviceName] || GENERIC_GUIDE;
-          
+          const service = CATALOG.find((s) => s.name === serviceName);
+          const guide = service ? getGuideForServiceId(service.id) : undefined;
+          const accordionItems = guide
+            ? [
+                ...guide.findSteps.map((step) => ({
+                  title: formatGuideTitle('find', step.platform),
+                  steps: step.steps,
+                  key: `${serviceName}-find-${step.platform}`,
+                })),
+                ...guide.cancelSteps.map((step) => ({
+                  title: formatGuideTitle('cancel', step.platform),
+                  steps: step.steps,
+                  key: `${serviceName}-cancel-${step.platform}`,
+                })),
+              ]
+            : [
+                {
+                  title: 'How to find my plan',
+                  steps: ['Open the service website or app and check your account/subscriptions page.'],
+                  key: `${serviceName}-find-fallback`,
+                },
+                {
+                  title: 'How to cancel',
+                  steps: ['Use the provider website/app or billing source to cancel the subscription.'],
+                  key: `${serviceName}-cancel-fallback`,
+                },
+              ];
+
           return (
-            <motion.div 
+            <div
               key={serviceName}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
               className="bg-gray-50 rounded-[40px] p-6 md:p-8 border border-border"
             >
               <div className="flex items-center gap-4 mb-6">
-                <ServiceIcon name={serviceName} />
+                <ServiceIcon name={serviceName} logoUrl={service?.logoUrl} />
                 <h3 className="text-xl font-bold">{serviceName}</h3>
               </div>
 
               <div className="space-y-3">
-                <AccordionItem 
-                  title="How to find my plan" 
-                  steps={guide.find} 
-                  isOpen={openAccordion === `${serviceName}-find`}
-                  onClick={() => setOpenAccordion(openAccordion === `${serviceName}-find` ? null : `${serviceName}-find`)}
-                />
-                <AccordionItem 
-                  title="How to cancel or change" 
-                  steps={guide.cancel} 
-                  isOpen={openAccordion === `${serviceName}-cancel`}
-                  onClick={() => setOpenAccordion(openAccordion === `${serviceName}-cancel` ? null : `${serviceName}-cancel`)}
-                />
+                {accordionItems.map((accordion) => (
+                  <AccordionItem
+                    key={accordion.key}
+                    title={accordion.title}
+                    steps={accordion.steps}
+                    isOpen={openAccordion === accordion.key}
+                    onClick={() => setOpenAccordion(openAccordion === accordion.key ? null : accordion.key)}
+                  />
+                ))}
               </div>
-            </motion.div>
+            </div>
           );
         })}
       </div>

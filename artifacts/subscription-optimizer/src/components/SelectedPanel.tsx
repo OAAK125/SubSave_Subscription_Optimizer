@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Edit2, Check } from 'lucide-react';
 import { CATALOG } from '../lib/data';
 import { AnimatedNumber } from './AnimatedNumber';
+import { scrollToIdStart } from '../lib/scroll';
 
 interface SelectedPanelProps {
   selectedIds: Set<string>;
@@ -34,9 +35,7 @@ export function SelectedPanel({ selectedIds, customPrices, toggleSelection, upda
     setEditingId(null);
   };
 
-  const handleScrollToPersonalization = () => {
-    document.getElementById('personalization')?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const handleScrollToPersonalization = () => scrollToIdStart('personalization', 8, false);
 
   return (
     <div className="bg-white border border-border rounded-[40px] shadow-lg sticky top-24 z-40 p-6 md:p-8 flex flex-col max-h-[calc(100vh-7rem)]">

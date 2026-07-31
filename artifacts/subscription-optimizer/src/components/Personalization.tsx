@@ -1,4 +1,5 @@
 import React from 'react';
+import { scrollToIdStart } from '../lib/scroll';
 import { motion } from 'framer-motion';
 
 interface PersonalizationProps {
@@ -22,14 +23,20 @@ export function Personalization({ isStudent, setIsStudent }: PersonalizationProp
             
             <div className="flex justify-center gap-4 mb-6">
               <button 
-                onClick={() => setIsStudent(true)}
+                onClick={() => {
+                  setIsStudent(true);
+                  requestAnimationFrame(() => scrollToIdStart('recommendations'));
+                }}
                 data-testid="button-student-yes"
                 className="bg-white text-foreground hover:bg-primary hover:text-white px-8 py-4 rounded-full font-bold text-lg cursor-pointer transition-colors shadow-sm"
               >
                 Yes, I am
               </button>
               <button 
-                onClick={() => setIsStudent(false)}
+                onClick={() => {
+                  setIsStudent(false);
+                  requestAnimationFrame(() => scrollToIdStart('recommendations'));
+                }}
                 data-testid="button-student-no"
                 className="bg-white text-foreground hover:bg-gray-100 px-8 py-4 rounded-full font-bold text-lg cursor-pointer transition-colors shadow-sm"
               >
@@ -38,7 +45,10 @@ export function Personalization({ isStudent, setIsStudent }: PersonalizationProp
             </div>
             
             <button 
-              onClick={() => setIsStudent(false)}
+              onClick={() => {
+                setIsStudent(false);
+                requestAnimationFrame(() => scrollToIdStart('recommendations'));
+              }}
               data-testid="button-student-skip"
               className="px-4 py-2 rounded-full text-sm font-medium text-muted-foreground hover:bg-white/60 hover:text-foreground cursor-pointer transition-colors"
             >

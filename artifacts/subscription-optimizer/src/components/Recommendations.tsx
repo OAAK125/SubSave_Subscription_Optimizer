@@ -1,5 +1,4 @@
 import React from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import {
   CATALOG,
@@ -81,7 +80,7 @@ export function Recommendations({
   if (selectedIds.size === 0) return null;
 
   return (
-    <section className="max-w-5xl mx-auto px-6 py-24">
+    <section id="recommendations" className="max-w-5xl mx-auto px-6 py-24">
       <div className="mb-12">
         <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground tracking-tight">
           Here's where you're leaving money on the table
@@ -117,12 +116,8 @@ export function Recommendations({
                   const isAccepted = acceptedRecommendationIds.has(bundle.id);
 
                   return (
-                    <motion.div
+                    <div
                       key={bundle.id}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.1 }}
                       className={`rounded-[32px] p-6 border transition-all duration-300 ${
                         isAccepted
                           ? "bg-secondary/20 border-secondary"
@@ -193,7 +188,7 @@ export function Recommendations({
                           Accept Bundle
                         </button>
                       )}
-                    </motion.div>
+                    </div>
                   );
                 })}
               </div>
@@ -217,25 +212,22 @@ export function Recommendations({
                   )?.name;
 
                   return (
-                    <motion.div
+                    <div
                       key={alt.id}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.1 }}
                       className={`flex flex-col rounded-[32px] p-6 border transition-all duration-300 ${
                         isAccepted
                           ? "bg-secondary/20 border-secondary"
                           : "bg-white border-border shadow-sm hover:shadow-md"
                       }`}
                     >
-                      <div className="flex justify-between items-start mb-4">
+                      <div className="flex justify-between items-start gap-4 mb-4">
                         <div className="text-sm font-medium text-muted-foreground">
                           Instead of {targetName}
                         </div>
                         {alt.requiresPersonalizationFlag === "student" && (
-                          <span className="bg-accent text-accent-foreground text-xs font-bold px-2.5 py-1 rounded-full">
-                            🎓 Student
+                          <span className="inline-flex items-center gap-1 bg-sky-100 text-sky-800 text-[11px] font-semibold px-3 py-1 rounded-full whitespace-nowrap">
+                            <span>🎓</span>
+                            <span>Student</span>
                           </span>
                         )}
                       </div>
@@ -294,7 +286,7 @@ export function Recommendations({
                           </button>
                         </div>
                       )}
-                    </motion.div>
+                    </div>
                   );
                 })}
               </div>

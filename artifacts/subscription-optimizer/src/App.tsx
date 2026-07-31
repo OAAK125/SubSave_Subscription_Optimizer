@@ -121,6 +121,7 @@ function App() {
               <Selector
                 selectedIds={selectedIds}
                 toggleSelection={toggleSelection}
+                isStudent={isStudent}
               />
             </div>
 

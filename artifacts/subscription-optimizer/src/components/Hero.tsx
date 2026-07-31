@@ -21,10 +21,11 @@ const brands = [
   { Icon: SiNotion,   name: 'Notion'    },
 ];
 
+import { scrollToIdStart } from '../lib/scroll';
+
 export function Hero() {
-  const scrollToSelector = () => {
-    document.getElementById('selector')?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const scrollToSelector = () => scrollToIdStart('selector');
+
 
   return (
     <section className="relative overflow-hidden min-h-[calc(100svh-5rem)] flex flex-col justify-center">

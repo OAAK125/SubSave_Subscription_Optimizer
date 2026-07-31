@@ -38,9 +38,21 @@ const ICONS: Record<string, React.ReactNode> = {
   'ChatGPT Plus': <span className="font-bold text-green-600 text-sm">AI</span>,
 };
 
-export function ServiceIcon({ name }: { name: string }) {
+export function ServiceIcon({ name, logoUrl }: { name: string; logoUrl?: string }) {
   const icon = ICONS[name];
-  
+
+  if (logoUrl) {
+    return (
+      <div className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center border border-gray-100 shadow-sm shrink-0 overflow-hidden">
+        <img
+          src={logoUrl}
+          alt={`${name} logo`}
+          className="block h-6 w-6 object-contain"
+        />
+      </div>
+    );
+  }
+
   if (icon) {
     return (
       <div className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center border border-gray-100 shadow-sm shrink-0">

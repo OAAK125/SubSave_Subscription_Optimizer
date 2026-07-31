@@ -6,11 +6,12 @@ import { ServiceIcon } from './ServiceIcon';
 interface SelectorProps {
   selectedIds: Set<string>;
   toggleSelection: (id: string) => void;
+  isStudent: boolean | null;
 }
 
 const CATEGORIES = ['All', 'Streaming', 'Music', 'Cloud Storage', 'Fitness', 'Food Delivery', 'Software'];
 
-export function Selector({ selectedIds, toggleSelection }: SelectorProps) {
+export function Selector({ selectedIds, toggleSelection, isStudent }: SelectorProps) {
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState('All');
 
@@ -19,6 +20,9 @@ export function Selector({ selectedIds, toggleSelection }: SelectorProps) {
 
   const filteredCatalog = useMemo(() => {
     return CATALOG.filter(item => {
+      // Hide student-tier entries from the selector list regardless of the user's student flag
+      if (item.tier?.toLowerCase().includes('student')) return false;
+
       const matchesSearch = item.name.toLowerCase().includes(search.toLowerCase()) ||
                             (item.tier?.toLowerCase().includes(search.toLowerCase()) ?? false);
 
@@ -27,7 +31,7 @@ export function Selector({ selectedIds, toggleSelection }: SelectorProps) {
       if (effectiveTab === 'All') return true;
       return item.category.replace('_', ' ').toLowerCase() === effectiveTab.toLowerCase();
     });
-  }, [search, effectiveTab]);
+  }, [search, effectiveTab, isStudent]);
 
   return (
     <section id="selector" className="w-full">
@@ -83,7 +87,7 @@ export function Selector({ selectedIds, toggleSelection }: SelectorProps) {
             <div
               key={item.id}
               onClick={() => toggleSelection(item.id)}
-              className={`relative p-5 rounded-[32px] border cursor-pointer transition-colors duration-200 hover:shadow-md flex flex-col gap-4 ${
+              className={`relative p-5 rounded-[32px] border cursor-pointer transition-colors duration-200 hover:shadow-md flex h-full flex-col justify-between gap-4 ${
                 isSelected
                   ? 'border-primary bg-primary/5 shadow-sm'
                   : 'border-border bg-white hover:border-gray-300'
@@ -92,9 +96,17 @@ export function Selector({ selectedIds, toggleSelection }: SelectorProps) {
             >
               <div className="flex justify-between items-start">
                 <div className="flex gap-3 items-center">
-                  <ServiceIcon name={item.name} />
+                  <ServiceIcon name={item.name} logoUrl={item.logoUrl} />
                   <div>
-                    <h3 className="font-bold text-foreground">{item.name}</h3>
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <h3 className="font-bold text-foreground">{item.name}</h3>
+                      {item.tier?.toLowerCase().includes('student') && (
+                        <span className="inline-flex items-center gap-1 bg-sky-100 text-sky-800 text-[11px] font-semibold px-3 py-1 rounded-full whitespace-nowrap">
+                          <span>🎓</span>
+                          <span>Student</span>
+                        </span>
+                      )}
+                    </div>
                     {item.tier && (
                       <span className="text-xs text-muted-foreground block">{item.tier}</span>
                     )}
@@ -121,6 +133,13 @@ export function Selector({ selectedIds, toggleSelection }: SelectorProps) {
           );
         })}
       </div>
+      {search.trim().length > 0 && filteredCatalog.length === 0 && (
+        <div className="mt-6 rounded-[32px] border border-border bg-white p-8 text-center">
+          <p className="text-lg font-semibold text-foreground">
+            The subscrption you are looking for is not avaliable. Try browsing through the categories for other options.
+          </p>
+        </div>
+      )}
     </section>
   );
 }
