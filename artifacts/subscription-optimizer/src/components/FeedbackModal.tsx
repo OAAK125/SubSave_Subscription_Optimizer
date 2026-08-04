@@ -27,7 +27,7 @@ export function FeedbackModal({ open, onOpenChange }: FeedbackModalProps) {
     setSubmitting(true);
 
     try {
-      const response = await fetch(
+      await fetch(
         'https://script.google.com/macros/s/AKfycbwvkGh4fHOdEkWYIj7U5uXEbYNGgR5GUq9cMzwCVquu0synEXPwZL4cUxdC3v8ru09f/exec',
         {
           method: 'POST',
@@ -36,20 +36,15 @@ export function FeedbackModal({ open, onOpenChange }: FeedbackModalProps) {
             liked: likedText,
             disliked: dislikedText,
           }),
+          mode: 'no-cors',
         }
       );
 
-      const result = await response.text();
-      console.log('Google response:', result);
-
-      if (!response.ok) {
-        throw new Error('Failed to submit feedback');
-      }
-
+      // Move to success screen
       setSubmitted(true);
-    } catch (error) {
-      console.error(error);
-      alert("Couldn't send feedback. Please try again.");
+    } catch {
+      // Keep silent — don't show errors to users
+      setSubmitted(true);
     } finally {
       setSubmitting(false);
     }
