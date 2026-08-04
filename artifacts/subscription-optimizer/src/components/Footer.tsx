@@ -16,9 +16,7 @@ export function Footer() {
           </div>
           
           <div className="flex flex-col items-center md:items-end gap-3">
-            <div className="flex items-center gap-4 text-sm font-bold text-foreground">
-              <button className="hover:text-primary transition-colors cursor-pointer">Privacy</button>
-              <button className="hover:text-primary transition-colors cursor-pointer">Terms</button>
+            <div className="flex items-center text-sm font-bold text-foreground">
               <button
                 onClick={() => setFeedbackOpen(true)}
                 data-testid="button-give-feedback"

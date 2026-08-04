@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { SiNetflix, SiSpotify, SiGithub } from 'react-icons/si';
 
 const ICONS: Record<string, React.ReactNode> = {
@@ -14,7 +14,7 @@ const ICONS: Record<string, React.ReactNode> = {
   'Slack': <span className="font-bold text-blue-600 text-sm">S</span>,
   'GitHub': <SiGithub className="w-5 h-5 text-black" />,
   'Figma': <span className="font-bold text-black text-sm">F</span>,
-  'Hulu': <span className="font-bold text-green-400 text-sm">H</span>,
+  'Hulu': <span className="font-bold text-green-600 text-sm">H</span>,
   'Adobe CC': <span className="font-bold text-red-600 text-sm">A</span>,
   'Dropbox': <span className="font-bold text-blue-500 text-sm">D</span>,
   'Prime Video': <span className="font-bold text-blue-400 text-sm">P</span>,
@@ -39,14 +39,16 @@ const ICONS: Record<string, React.ReactNode> = {
 };
 
 export function ServiceIcon({ name, logoUrl }: { name: string; logoUrl?: string }) {
+  const [imgError, setImgError] = useState(false);
   const icon = ICONS[name];
 
-  if (logoUrl) {
+  if (logoUrl && !imgError) {
     return (
       <div className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center border border-gray-100 shadow-sm shrink-0 overflow-hidden">
         <img
           src={logoUrl}
           alt={`${name} logo`}
+          onError={() => setImgError(true)}
           className="block h-6 w-6 object-contain"
         />
       </div>

@@ -118,7 +118,7 @@ export function Recommendations({
                   return (
                     <div
                       key={bundle.id}
-                      className={`rounded-[32px] p-6 border transition-all duration-300 ${
+                      className={`flex h-full flex-col rounded-[32px] p-6 border transition-all duration-300 ${
                         isAccepted
                           ? "bg-secondary/20 border-secondary"
                           : "bg-white border-border shadow-sm hover:shadow-md"
@@ -214,7 +214,7 @@ export function Recommendations({
                   return (
                     <div
                       key={alt.id}
-                      className={`flex flex-col rounded-[32px] p-6 border transition-all duration-300 ${
+                      className={`flex h-full flex-col rounded-[32px] p-6 border transition-all duration-300 ${
                         isAccepted
                           ? "bg-secondary/20 border-secondary"
                           : "bg-white border-border shadow-sm hover:shadow-md"

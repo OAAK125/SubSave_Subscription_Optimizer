@@ -6,7 +6,6 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
 } from './ui/dialog';
 
 interface FeedbackModalProps {
@@ -14,52 +13,18 @@ interface FeedbackModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
-const LIKED_TAGS = [
-  'Easy to use',
-  'Accurate savings',
-  'Clean design',
-  'Fast',
-  'No login needed',
-];
-
-const DISLIKED_TAGS = [
-  'Missing services',
-  'Needs more detail',
-  'Confusing',
-  'Too simple',
-  'Prices out of date',
-];
-
 export function FeedbackModal({ open, onOpenChange }: FeedbackModalProps) {
   const [rating, setRating] = useState<number>(0);
   const [hovered, setHovered] = useState<number>(0);
-  const [likedTags, setLikedTags] = useState<Set<string>>(new Set());
-  const [dislikedTags, setDislikedTags] = useState<Set<string>>(new Set());
   const [likedText, setLikedText] = useState('');
   const [dislikedText, setDislikedText] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  const toggleTag = (
-    tag: string,
-    set: Set<string>,
-    setFn: (s: Set<string>) => void
-  ) => {
-    const next = new Set(set);
-    next.has(tag) ? next.delete(tag) : next.add(tag);
-    setFn(next);
-  };
-
   const handleSubmit = () => {
     console.log('SubSave feedback:', {
       rating,
-      liked: {
-        tags: [...likedTags],
-        text: likedText,
-      },
-      disliked: {
-        tags: [...dislikedTags],
-        text: dislikedText,
-      },
+      liked: likedText,
+      disliked: dislikedText,
     });
 
     setSubmitted(true);
@@ -72,8 +37,6 @@ export function FeedbackModal({ open, onOpenChange }: FeedbackModalProps) {
       setTimeout(() => {
         setRating(0);
         setHovered(0);
-        setLikedTags(new Set());
-        setDislikedTags(new Set());
         setLikedText('');
         setDislikedText('');
         setSubmitted(false);
@@ -85,8 +48,11 @@ export function FeedbackModal({ open, onOpenChange }: FeedbackModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="max-w-md max-h-[90vh] rounded-[32px] border-border p-0 overflow-visible">
-        <div className="flex h-full max-h-[90vh] flex-col overflow-hidden">
+      <DialogContent
+        hideCloseButton
+        className="w-[min(92vw,32rem)] max-h-[min(90vh,42rem)] rounded-[32px] border-border p-0 overflow-hidden"
+      >
+        <div className="flex h-full max-h-[min(90vh,42rem)] flex-col overflow-hidden">
           <AnimatePresence mode="wait">
             {submitted ? (
               <motion.div
@@ -122,16 +88,11 @@ export function FeedbackModal({ open, onOpenChange }: FeedbackModalProps) {
                 className="flex h-full flex-col overflow-hidden"
               >
                 {/* Scrollable Content */}
-                <div className="flex-1 min-h-0 overflow-y-auto pr-2 pl-8 pt-8 pb-6 custom-scrollbar">
-                  <DialogHeader className="mb-6">
+                <div className="flex-1 min-h-0 overflow-hidden px-6 pt-6 pb-5 sm:px-8 sm:pt-8 sm:pb-6">
+                  <DialogHeader className="mb-6 text-left">
                     <DialogTitle className="text-xl font-bold tracking-tight">
                       How are we doing?
                     </DialogTitle>
-
-                    <DialogDescription className="text-muted-foreground text-sm">
-                      Takes 30 seconds. Helps us build something you'll
-                      actually use.
-                    </DialogDescription>
                   </DialogHeader>
 
                   {/* Rating */}
@@ -169,28 +130,10 @@ export function FeedbackModal({ open, onOpenChange }: FeedbackModalProps) {
                       What did you like?
                     </p>
 
-                    <div className="flex flex-wrap gap-2 mb-3">
-                      {LIKED_TAGS.map((tag) => (
-                        <button
-                          key={tag}
-                          onClick={() =>
-                            toggleTag(tag, likedTags, setLikedTags)
-                          }
-                          className={`px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all ${
-                            likedTags.has(tag)
-                              ? 'bg-primary text-primary-foreground'
-                              : 'bg-muted text-muted-foreground hover:bg-muted/70'
-                          }`}
-                        >
-                          {tag}
-                        </button>
-                      ))}
-                    </div>
-
                     <textarea
                       value={likedText}
                       onChange={(e) => setLikedText(e.target.value)}
-                      placeholder="Anything else you liked…"
+                      placeholder="Tell us what stood out to you…"
                       rows={2}
                       className="w-full text-sm bg-gray-50 border border-border rounded-2xl px-4 py-3 resize-none outline-none focus:ring-2 focus:ring-primary/30 text-foreground placeholder:text-muted-foreground/60"
                     />
@@ -202,28 +145,10 @@ export function FeedbackModal({ open, onOpenChange }: FeedbackModalProps) {
                       What could be better?
                     </p>
 
-                    <div className="flex flex-wrap gap-2 mb-3">
-                      {DISLIKED_TAGS.map((tag) => (
-                        <button
-                          key={tag}
-                          onClick={() =>
-                            toggleTag(tag, dislikedTags, setDislikedTags)
-                          }
-                          className={`px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all ${
-                            dislikedTags.has(tag)
-                              ? 'bg-destructive/10 text-destructive border border-destructive/20'
-                              : 'bg-muted text-muted-foreground hover:bg-muted/70'
-                          }`}
-                        >
-                          {tag}
-                        </button>
-                      ))}
-                    </div>
-
                     <textarea
                       value={dislikedText}
                       onChange={(e) => setDislikedText(e.target.value)}
-                      placeholder="Anything else that could be better…"
+                      placeholder="Share any ideas for improvement…"
                       rows={2}
                       className="w-full text-sm bg-gray-50 border border-border rounded-2xl px-4 py-3 resize-none outline-none focus:ring-2 focus:ring-primary/30 text-foreground placeholder:text-muted-foreground/60"
                     />
@@ -231,10 +156,10 @@ export function FeedbackModal({ open, onOpenChange }: FeedbackModalProps) {
                 </div>
 
                 {/* Fixed Actions */}
-                <div className="flex items-center justify-between border-t border-border bg-background px-8 py-5">
+                <div className="flex items-center gap-3 border-t border-border bg-background px-6 py-4 sm:px-8">
                   <button
                     onClick={() => handleClose(false)}
-                    className="px-4 py-2 rounded-full text-sm font-medium text-muted-foreground hover:bg-white/60 hover:text-foreground cursor-pointer transition-colors"
+                    className="flex-1 rounded-full bg-muted px-6 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted/70 cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -242,7 +167,7 @@ export function FeedbackModal({ open, onOpenChange }: FeedbackModalProps) {
                   <button
                     onClick={handleSubmit}
                     disabled={!canSubmit}
-                    className="bg-primary text-primary-foreground px-6 py-2.5 rounded-full font-bold text-sm cursor-pointer hover:bg-primary/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex-1 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     Submit feedback
                   </button>

@@ -112,9 +112,13 @@ export function Selector({ selectedIds, toggleSelection, isStudent }: SelectorPr
                     )}
                   </div>
                 </div>
-                <div className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
-                  isSelected ? 'bg-primary text-white' : 'border-2 border-muted'
-                }`}>
+                <div
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                    isSelected
+                      ? 'border-primary bg-primary text-white'
+                      : 'border-[1.5px] border-muted-foreground/40 bg-white text-transparent'
+                  }`}
+                >
                   {isSelected && <Check className="w-3.5 h-3.5" />}
                 </div>
               </div>
