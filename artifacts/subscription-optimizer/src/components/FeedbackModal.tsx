@@ -20,15 +20,33 @@ export function FeedbackModal({ open, onOpenChange }: FeedbackModalProps) {
   const [dislikedText, setDislikedText] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = () => {
-    console.log('SubSave feedback:', {
-      rating,
-      liked: likedText,
-      disliked: dislikedText,
-    });
+  const handleSubmit = async () => {
+  try {
+    const response = await fetch(
+      "https://script.google.com/macros/s/AKfycbz7ofOgUnN72sEyujKj4Ipon0lJdHmlk_M0QiIfke48oGYbFM_jt-KBmfqJDt-qzI3n/exec",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          rating,
+          liked: likedText,
+          disliked: dislikedText,
+        }),
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to submit feedback");
+    }
 
     setSubmitted(true);
-  };
+  } catch (error) {
+    console.error(error);
+    alert("Couldn't send feedback. Please try again.");
+  }
+};
 
   const handleClose = (val: boolean) => {
     onOpenChange(val);
