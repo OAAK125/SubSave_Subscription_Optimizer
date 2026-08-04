@@ -28,7 +28,7 @@ export function FeedbackModal({ open, onOpenChange }: FeedbackModalProps) {
 
     try {
       const response = await fetch(
-        'https://script.google.com/macros/s/AKfycbz7ofOgUnN72sEyujKj4Ipon0lJdHmlk_M0QiIfke48oGYbFM_jt-KBmfqJDt-qzI3n/exec',
+        'https://script.google.com/macros/library/d/1fP4hS-hodC5Z_BOZD4EcKaA-CxyXFjoiozWEvQgv5f66sLNBDKUcgoCO/1',
         {
           method: 'POST',
           headers: {
