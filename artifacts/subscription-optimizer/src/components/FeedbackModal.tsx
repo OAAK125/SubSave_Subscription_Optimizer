@@ -31,16 +31,16 @@ export function FeedbackModal({ open, onOpenChange }: FeedbackModalProps) {
         'https://script.google.com/macros/s/AKfycbwvkGh4fHOdEkWYIj7U5uXEbYNGgR5GUq9cMzwCVquu0synEXPwZL4cUxdC3v8ru09f/exec',
         {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            rating,
+          body: new URLSearchParams({
+            rating: rating.toString(),
             liked: likedText,
             disliked: dislikedText,
           }),
         }
       );
+
+      const result = await response.text();
+      console.log('Google response:', result);
 
       if (!response.ok) {
         throw new Error('Failed to submit feedback');
