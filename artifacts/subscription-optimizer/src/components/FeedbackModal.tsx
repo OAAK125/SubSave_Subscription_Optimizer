@@ -19,34 +19,41 @@ export function FeedbackModal({ open, onOpenChange }: FeedbackModalProps) {
   const [likedText, setLikedText] = useState('');
   const [dislikedText, setDislikedText] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async () => {
-  try {
-    const response = await fetch(
-      "https://script.google.com/macros/s/AKfycbz7ofOgUnN72sEyujKj4Ipon0lJdHmlk_M0QiIfke48oGYbFM_jt-KBmfqJDt-qzI3n/exec",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          rating,
-          liked: likedText,
-          disliked: dislikedText,
-        }),
+    if (submitting) return;
+
+    setSubmitting(true);
+
+    try {
+      const response = await fetch(
+        'https://script.google.com/macros/s/AKfycbz7ofOgUnN72sEyujKj4Ipon0lJdHmlk_M0QiIfke48oGYbFM_jt-KBmfqJDt-qzI3n/exec',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            rating,
+            liked: likedText,
+            disliked: dislikedText,
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('Failed to submit feedback');
       }
-    );
 
-    if (!response.ok) {
-      throw new Error("Failed to submit feedback");
+      setSubmitted(true);
+    } catch (error) {
+      console.error(error);
+      alert("Couldn't send feedback. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
-
-    setSubmitted(true);
-  } catch (error) {
-    console.error(error);
-    alert("Couldn't send feedback. Please try again.");
-  }
-};
+  };
 
   const handleClose = (val: boolean) => {
     onOpenChange(val);
@@ -184,10 +191,10 @@ export function FeedbackModal({ open, onOpenChange }: FeedbackModalProps) {
 
                   <button
                     onClick={handleSubmit}
-                    disabled={!canSubmit}
+                    disabled={!canSubmit || submitting}
                     className="flex-1 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   >
-                    Submit feedback
+                    {submitting ? 'Submitting...' : 'Submit feedback'}
                   </button>
                 </div>
               </motion.div>
