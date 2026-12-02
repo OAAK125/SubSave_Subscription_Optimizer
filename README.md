@@ -122,36 +122,35 @@ Spending figures from C+R Research, 2022. The study is widely cited but dated, w
 ## Screenshots
 
 ### Subscription selector
-![Home Page](<img width="1280" height="4736" alt="sub-save-subscription-optimizer-sub vercel app-2026-12-01-2247" src="https://github.com/user-attachments/assets/09b1f756-8765-4812-aa68-a67b789cc99f" />
-)
+![Home Page](https://github.com/user-attachments/assets/09b1f756-8765-4812-aa68-a67b789cc99f)
 
 
 ### Selected Subscriptions
-![Selected Subscriptions](<img width="937" height="405" alt="Screenshot 2026-12-01 225459" src="https://github.com/user-attachments/assets/8cdcb01e-aac2-49f6-9e3e-ebb64fc0e567" />
-)
+![Selected Subscriptions](https://github.com/user-attachments/assets/8cdcb01e-aac2-49f6-9e3e-ebb64fc0e567)
 
 
 ### Student Pop-up Option
-![Student Pop-up Option](<img width="640" height="292" alt="Screenshot 2026-12-01 225515" src="https://github.com/user-attachments/assets/ee20bcef-83f0-4afb-ba39-8e8ee261119e" />
-)
+![Student Pop-up Option](https://github.com/user-attachments/assets/ee20bcef-83f0-4afb-ba39-8e8ee261119e)
 
 
-### Recommendations
-![Bundle Recommendations](<img width="587" height="327" alt="Screenshot 2026-12-01 225533" src="https://github.com/user-attachments/assets/22478e25-7354-4b44-a7c3-68265eabb3a9" />
-)
+### Bundle Recommendations
+![Bundle Recommendations](https://github.com/user-attachments/assets/22478e25-7354-4b44-a7c3-68265eabb3a9)
 
-![Alternatives Recommendations](<img width="649" height="270" alt="Screenshot 2026-12-01 225600" src="https://github.com/user-attachments/assets/9ff9b6c5-080d-4bd5-b234-89f524d35f54" />
-)
 
-![Student Recommendations](<img width="596" height="226" alt="Screenshot 2026-12-01 230132" src="https://github.com/user-attachments/assets/0ba22390-a163-4d44-a326-52d08e1bc6f6" />
-)
+### Alternatives Recommendations
+![Alternatives Recommendations](https://github.com/user-attachments/assets/9ff9b6c5-080d-4bd5-b234-89f524d35f54)
 
-### Savings summary and accept flow
-![Savings summary](<img width="843" height="406" alt="Screenshot 2026-12-01 225622" src="https://github.com/user-attachments/assets/6fb57ee8-225d-42c8-af84-e0646c0d4eeb" />
-)
 
-![Steps to implement savings](<img width="766" height="401" alt="Screenshot 2026-12-01 225636" src="https://github.com/user-attachments/assets/99273d2b-25c3-4570-8f14-4c5c536f7aeb" />
-)
+### Student Recommendations
+![Student Recommendations](https://github.com/user-attachments/assets/0ba22390-a163-4d44-a326-52d08e1bc6f6)
+
+
+### Savings summary
+![Savings summary](https://github.com/user-attachments/assets/6fb57ee8-225d-42c8-af84-e0646c0d4eeb)
+
+
+### Steps to implement savings
+![Steps to implement savings](https://github.com/user-attachments/assets/99273d2b-25c3-4570-8f14-4c5c536f7aeb)
 
 ---
 
